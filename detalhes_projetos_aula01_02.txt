@@ -1,0 +1,59 @@
+Relatório Técnico: Projetos Lenet_Aula01 e Recog_System_Aula02
+------------------------------------------------------------
+
+Este documento detalha as ferramentas, modelos e tecnologias utilizadas no desenvolvimento dos projetos das pastas 'Lenet_Aula01' e 'Recog_System_Aula02', abordando os pontos fundamentais para o seu funcionamento.
+
+1. PROJETO: Lenet_Aula01
+========================
+Objetivo: Implementação da arquitetura clássica LeNet-5 para reconhecimento de dígitos manuscritos.
+
+Modelos Utilizados:
+- Arquitetura LeNet-5: Uma rede neural convolucional (CNN) pioneira composta por camadas de convolução (extração de características) seguidas por subamostragem (pooling) e camadas densas (classificação).
+
+Ferramentas e Bibliotecas:
+- Linguagem: Python
+- Framework: PyTorch (torch, torchvision). Utilizado para definir a rede, carregar o dataset e gerenciar o fluxo de tensores.
+- Dataset: MNIST. Base de dados padrão de dígitos de 0 a 9 (28x21 pixels em tons de cinza).
+- Visualização: Matplotlib. Usado para visualizar kernels (filtros), feature maps e amostras do dataset.
+- Gerenciamento de Pacotes: UV. Utilizado para garantir reprodutibilidade do ambiente através do uv.lock e pyproject.toml.
+
+Pontos Fundamentais para Funcionamento:
+- Arquitetura da Rede: Composta por conv1 (8 canais, kernel 5x5), max_pool1 (2x2), conv2 (16 canais), max_pool2, conv3 (120 canais), seguida por camadas lineares (84 neurônios e 10 classes finais).
+- Pré-processamento: Conversão de imagens para Tensores e normalização (ToTensor).
+- Treinamento: Utilização do otimizador Adam e função de perda CrossEntropyLoss.
+- Inferência: O modelo processa a imagem em escala de cinza e retorna um vetor de probabilidade para os 10 dígitos possíveis.
+
+2. PROJETO: Recog_System_Aula02
+===============================
+Objetivo: Exploração de modelos de visão computacional modernos para classificação, detecção, segmentação e reconhecimento de gestos.
+
+Modelos e Tecnologias:
+
+A. Classificação de Imagens (MobileNetV3):
+- Modelo: MobileNetV3 (Large/Small). Focado em eficiência para dispositivos móveis.
+- Ferramenta: TIMM (PyTorch Image Models). Biblioteca que fornece implementações otimizadas de modelos SOTA (State of the Art).
+
+B. Detecção de Objetos e Segmentação:
+- YOLOS: Arquitetura baseada em Transformers para detecção de objetos.
+- CLIPSeg: Modelo de segmentação que permite segmentar partes da imagem baseadas em descrições de texto (Natural Language Supervision).
+- EfficientDet Lite0: Modelo TFLite convertido para detecção em tempo real otimizado para CPU.
+
+C. Inteligência Artificial Generativa (Multimodal):
+- Modelo: Google Gemini 1.5 Flash / Pro.
+- Ferramenta: Google GenAI SDK. Utilizado para análise de imagens e vídeos via prompts de texto (Vision-Language).
+
+D. Reconhecimento de Gestos Customizado:
+- MediaPipe: Utilizado para extração de Hand Landmarks (21 pontos de articulação da mão em 3D).
+- Scikit-Learn (Random Forest): Classificador treinado sobre as coordenadas (x, y, z) dos pontos extraídos pelo MediaPipe para identificar gestos específicos (ex: "curtir", "v de vitória").
+
+Ferramentas e Ambiente:
+- Bibliotecas Adicionais: OpenCV (webcam), PIL (Pillow - processamento de imagem), Seaborn (estatística), Joblib (salvamento de modelos de ML).
+- Gerenciamento de Credenciais: python-dotenv (.env) para chaves de API do Google Gemini.
+
+Pontos Fundamentais para Funcionamento:
+- Extração de Landmarks: O MediaPipe funciona como um "frontend" de visão, transformando pixels em dados numéricos (coordenadas).
+- Treinamento do Gesto: O classificador Random Forest é sensível à posição relativa dos dedos, permitindo criar novos gestos customizados rapidamente.
+- Integração Multimodal: O uso do Gemini permite que o sistema "entenda" cenas complexas onde modelos de detecção padrão poderiam falhar.
+- Otimização: O uso de TFLite demonstra como levar esses modelos pesados para aplicações rodando em hardware limitado.
+
+
